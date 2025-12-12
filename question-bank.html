@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #000000;
+            color: white;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+        
+        .topic-badge {
+            display: inline-block;
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.4);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            margin: 10px 0 20px 0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 500;
+            color: rgba(100, 150, 255, 0.9);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .tab.active {
+            color: white;
+            border-bottom-color: rgba(100, 150, 255, 0.8);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .question-header > div {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .question-number {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        .difficulty {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .difficulty.Easy {
+            background: rgba(100, 255, 150, 0.2);
+            color: rgba(100, 255, 150, 0.9);
+        }
+        
+        .difficulty.Medium {
+            background: rgba(255, 200, 100, 0.2);
+            color: rgba(255, 200, 100, 0.9);
+        }
+        
+        .difficulty.Hard {
+            background: rgba(255, 100, 100, 0.2);
+            color: rgba(255, 100, 100, 0.9);
+        }
+        
+        .bloom-tag {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+        
+        .bloom-Remember {
+            background: rgba(150, 150, 255, 0.2);
+            color: rgba(150, 150, 255, 0.9);
+        }
+        
+        .bloom-Understand {
+            background: rgba(100, 200, 255, 0.2);
+            color: rgba(100, 200, 255, 0.9);
+        }
+        
+        .bloom-Apply {
+            background: rgba(100, 255, 200, 0.2);
+            color: rgba(100, 255, 200, 0.9);
+        }
+        
+        .bloom-Analyze {
+            background: rgba(255, 200, 100, 0.2);
+            color: rgba(255, 200, 100, 0.9);
+        }
+        
+        .bloom-Evaluate {
+            background: rgba(255, 150, 100, 0.2);
+            color: rgba(255, 150, 100, 0.9);
+        }
+        
+        .bloom-Create {
+            background: rgba(255, 100, 200, 0.2);
+            color: rgba(255, 100, 200, 0.9);
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .correct-answer {
+            background: rgba(100, 255, 150, 0.1);
+            border-color: rgba(100, 255, 150, 0.3);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .tf-answer {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        
+        .tf-true {
+            background: rgba(100, 255, 150, 0.2);
+            color: rgba(100, 255, 150, 0.9);
+        }
+        
+        .tf-false {
+            background: rgba(255, 100, 100, 0.2);
+            color: rgba(255, 100, 100, 0.9);
+        }
+        
+        .points {
+            color: rgba(255, 200, 100, 0.9);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 400;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-primary {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(100, 150, 255, 0.3);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+        
+        .answer-hidden {
+            display: none !important;
+        }
+        
+        .edit-mode .question-card {
+            border: 2px dashed rgba(100, 150, 255, 0.3);
+            cursor: pointer;
+        }
+        
+        .question-card.selected {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+        
+        .edit-controls {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .edit-mode .edit-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .edit-btn {
+            padding: 6px 15px;
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.4);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        
+        .edit-btn:hover {
+            background: rgba(100, 150, 255, 0.3);
+        }
+        
+        .delete-btn {
+            background: rgba(255, 100, 100, 0.2);
+            border-color: rgba(255, 100, 100, 0.4);
+        }
+        
+        .delete-btn:hover {
+            background: rgba(255, 100, 100, 0.3);
+        }
+        
+        .edit-input, .edit-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            font-size: 16px;
+            margin: 10px 0;
+            font-family: inherit;
+        }
+        
+        .edit-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .edit-input:focus, .edit-textarea:focus {
+            outline: none;
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-box {
+            background: #1a1a1a;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 700px;
+            width: 90%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .close-modal {
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+        
+        .save-changes-bar {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(100, 150, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+        
+        .save-changes-bar.show {
+            display: block;
+        }
+        
+        .library-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+        
+        .library-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .library-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .library-item-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: white;
+            margin: 0 0 5px 0;
+        }
+        
+        .library-item-meta {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+        
+        .library-item-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .library-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .library-tag {
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.4);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .library-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .library-btn {
+            padding: 8px 15px;
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.4);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        
+        .library-btn:hover {
+            background: rgba(100, 150, 255, 0.3);
+        }
+        
+        .library-btn.delete {
+            background: rgba(255, 100, 100, 0.2);
+            border-color: rgba(255, 100, 100, 0.4);
+        }
+        
+        .library-btn.delete:hover {
+            background: rgba(255, 100, 100, 0.3);
+        }
+        
+        .export-option-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        
+        .export-option-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateX(5px);
+        }
+        
+        .export-option-btn span {
+            flex: 1;
+        }
+        
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(100, 255, 150, 0.95);
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .button-group, .tabs {
+                display: none;
+            }
+            .question-card {
+                break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Question Bank</h1>
+            <div class="topic-badge">Topic: <span id="topicName"></span></div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="mcqCount">0</div>
+                    <div class="stat-label">Multiple Choice</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="tfCount">0</div>
+                    <div class="stat-label">True/False</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="saCount">0</div>
+                    <div class="stat-label">Short Answer</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="fibCount">0</div>
+                    <div class="stat-label">Fill in Blanks</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px; color: rgba(255, 255, 255, 0.5); font-size: 13px;">
+                💡 Questions tagged with Bloom's Taxonomy cognitive levels
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('mcq')">Multiple Choice</button>
+            <button class="tab" onclick="switchTab('tf')">True/False</button>
+            <button class="tab" onclick="switchTab('sa')">Short Answer</button>
+            <button class="tab" onclick="switchTab('fib')">Fill in Blanks</button>
+            <button class="tab" onclick="switchTab('all')">View All</button>
+        </div>
+        
+        <div id="mcqTab" class="tab-content active"></div>
+        <div id="tfTab" class="tab-content"></div>
+        <div id="saTab" class="tab-content"></div>
+        <div id="fibTab" class="tab-content"></div>
+        <div id="allTab" class="tab-content"></div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="openQuizSetup()">🎯 Take Quiz</button>
+            <button class="btn btn-primary" id="editModeBtn" onclick="toggleEditMode()">Edit Questions</button>
+            <button class="btn btn-primary" id="toggleAnswersBtn" onclick="toggleAnswers()">Hide Answers</button>
+            <button class="btn" onclick="regenerateQuestion()">Regenerate Selected</button>
+            <button class="btn" onclick="addCustomQuestion()">Add Custom Question</button>
+            <button class="btn" onclick="openLibrary()">📚 Library</button>
+            <button class="btn" onclick="openExportMenu()">⬇️ Export</button>
+            <button class="btn" onclick="openShareMenu()">🔗 Share</button>
+            <button class="btn btn-primary" onclick="downloadQuestionBank()">Download as PDF</button>
+            <button class="btn" onclick="window.print()">Print</button>
+            <button class="btn" onclick="window.location.href='create.html'">Create New</button>
+            <button class="btn" onclick="window.location.href='index.html'">Home</button>
+        </div>
+    </div>
+    
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Question</h2>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div id="editModalContent"></div>
+        </div>
+    </div>
+    
+    <div id="saveChangesBar" class="save-changes-bar">
+        <button class="btn btn-primary" onclick="saveAllChanges()" style="margin: 0;">Save All Changes</button>
+    </div>
+    
+    <div id="shareModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title">🔗 Share Question Bank</h2>
+                <button class="close-modal" onclick="closeShareMenu()">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 25px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: rgba(255,255,255,0.9);">📝 Custom Share Name (Optional)</h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 10px;">Give this share a memorable name for easy identification:</p>
+                <input type="text" id="customShareName" placeholder="e.g., Biology Chapter 5 - Mid-term" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; color: white; font-size: 15px; box-sizing: border-box;">
+                <button class="btn btn-primary" onclick="generateNewShareCode()" style="margin-top: 10px; width: 100%;">🔄 Generate Share Code</button>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: rgba(255,255,255,0.9);">📋 Share Code</h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 10px;">Share this code with students to load this question bank:</p>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="shareCodeDisplay" readonly style="flex: 1; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; color: white; font-size: 16px; font-family: monospace; letter-spacing: 2px; text-align: center;">
+                    <button class="btn btn-primary" onclick="copyShareCode()" style="margin: 0; white-space: nowrap;">📋 Copy</button>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: rgba(255,255,255,0.9);">🔗 Shareable Link</h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 10px;">Share this link directly:</p>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="shareLinkDisplay" readonly style="flex: 1; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; color: white; font-size: 13px; word-break: break-all;">
+                    <button class="btn btn-primary" onclick="copyShareLink()" style="margin: 0; white-space: nowrap;">📋 Copy</button>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: rgba(255,255,255,0.9);">📱 QR Code</h3>
+                <p style="color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 15px;">Students can scan this QR code to access the question bank:</p>
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 12px; display: inline-block;">
+                    <canvas id="qrCodeCanvas" style="display: block;"></canvas>
+                </div>
+                <button class="btn" onclick="downloadQRCode()" style="margin-top: 15px; width: 100%;">💾 Download QR Code</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="exportModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 class="modal-title">⬇️ Export Options</h2>
+                <button class="close-modal" onclick="closeExportMenu()">&times;</button>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="export-option-btn" onclick="exportAsWord()">
+                    📄 <span>Export as Word Document (.docx)</span>
+                </button>
+                <button class="export-option-btn" onclick="exportAsJSON()">
+                    📋 <span>Export as JSON</span>
+                </button>
+                <button class="export-option-btn" onclick="exportAsCSV()">
+                    📊 <span>Export as CSV Spreadsheet</span>
+                </button>
+                <button class="export-option-btn" onclick="exportAnswerKey()">
+                    🔑 <span>Download Answer Key (PDF)</span>
+                </button>
+                <button class="export-option-btn" onclick="exportQuestionsOnly()">
+                    ❓ <span>Download Questions Only (No Answers)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="libraryModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 class="modal-title">📚 Question Bank Library</h2>
+                <button class="close-modal" onclick="closeLibrary()">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="saveToLibrary()" style="margin-right: 10px;">💾 Save Current Bank</button>
+                <input type="text" id="librarySearch" placeholder="Search by title, topic, or tag..." style="width: 300px; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; color: white; font-size: 14px;" oninput="filterLibrary()">
+            </div>
+            
+            <div id="libraryContent" style="max-height: 500px; overflow-y: auto;"></div>
+        </div>
+    </div>
+    
+    <div id="quizSetupModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title">📝 Quiz Setup</h2>
+                <button class="close-modal" onclick="closeQuizSetup()">&times;</button>
+            </div>
+            
+            <div style="padding: 20px 0;">
+                <label style="display: block; margin-bottom: 15px; color: rgba(255, 255, 255, 0.9); font-size: 16px;">Select Question Types:</label>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px;">
+                    <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; cursor: pointer;">
+                        <input type="checkbox" id="bankIncludeMCQ" checked style="width: 18px; height: 18px;">
+                        <span>Multiple Choice</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; cursor: pointer;">
+                        <input type="checkbox" id="bankIncludeTF" checked style="width: 18px; height: 18px;">
+                        <span>True/False</span>
+                    </label>
+                </div>
+                
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.9); font-size: 16px;">Time Limit (minutes, 0 = no limit):</label>
+                <input type="number" id="bankTimeLimit" min="0" max="180" value="0" placeholder="Enter time in minutes" style="width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: white; font-size: 16px; margin-bottom: 25px;">
+                
+                <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; cursor: pointer; margin-bottom: 10px;">
+                    <input type="checkbox" id="bankInstantFeedback" style="width: 18px; height: 18px;">
+                    <span>Show instant feedback after each question</span>
+                </label>
+                
+                <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; cursor: pointer;">
+                    <input type="checkbox" id="bankShuffleQuestions" checked style="width: 18px; height: 18px;">
+                    <span>Shuffle question order</span>
+                </label>
+            </div>
+            
+            <button class="btn btn-primary" onclick="startQuizFromBank()" style="width: 100%; margin-top: 20px;">Start Quiz</button>
+        </div>
+    </div>
+    
+    <div id="saveLibraryModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Save to Library</h2>
+                <button class="close-modal" onclick="closeSaveLibrary()">&times;</button>
+            </div>
+            
+            <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Title:</label>
+            <input type="text" id="libraryTitle" class="edit-input" placeholder="Enter a title for this question bank">
+            
+            <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Tags (comma-separated):</label>
+            <input type="text" id="libraryTags" class="edit-input" placeholder="e.g., biology, chapter 5, midterm">
+            
+            <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Description (optional):</label>
+            <textarea id="libraryDescription" class="edit-textarea" placeholder="Add notes or description"></textarea>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="confirmSaveToLibrary()">Save</button>
+                <button class="btn" onclick="closeSaveLibrary()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let questionBank = null;
+        let answersVisible = true;
+        let editMode = false;
+        let hasUnsavedChanges = false;
+        let currentEditingQuestion = null;
+        
+        window.onload = function() {
+            const stored = localStorage.getItem('questionBank');
+            
+            if (!stored) {
+                alert('No question bank found. Please generate one first.');
+                window.location.href = 'create.html';
+                return;
+            }
+            
+            questionBank = JSON.parse(stored);
+            
+            document.getElementById('topicName').textContent = questionBank.topic || 'General Topic';
+            document.getElementById('mcqCount').textContent = questionBank.multipleChoice.length;
+            document.getElementById('tfCount').textContent = questionBank.trueFalse.length;
+            document.getElementById('saCount').textContent = questionBank.shortAnswer.length;
+            document.getElementById('fibCount').textContent = questionBank.fillInBlanks.length;
+            
+            renderAllQuestions();
+        };
+        
+        function renderAllQuestions() {
+            renderMCQ();
+            renderTrueFalse();
+            renderShortAnswer();
+            renderFillInBlanks();
+            renderAllTab();
+        }
+        
+        function renderMCQ() {
+            const container = document.getElementById('mcqTab');
+            container.innerHTML = '<h2 style="margin-bottom: 20px;">Multiple Choice Questions</h2>';
+            
+            questionBank.multipleChoice.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                let optionsHTML = '';
+                q.options.forEach((opt, j) => {
+                    const isCorrect = opt === q.correctAnswer;
+                    optionsHTML += `<div class="option">${String.fromCharCode(65 + j)}. ${opt}</div>`;
+                });
+                
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${i + 1}</span>
+                        <div>
+                            ${q.difficulty ? `<span class="difficulty ${q.difficulty}">${q.difficulty}</span>` : ''}
+                            ${q.bloomLevel ? `<span class="bloom-tag bloom-${q.bloomLevel}">Bloom: ${q.bloomLevel}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <div class="correct-answer"><strong>Answer:</strong> ${q.correctAnswer}</div>
+                    <div class="edit-controls">
+                        <button class="edit-btn" onclick="editMCQ(${i})">✏️ Edit</button>
+                        <button class="edit-btn" onclick="regenerateSingleQuestion('mcq', ${i})">🔄 Regenerate</button>
+                        <button class="edit-btn delete-btn" onclick="deleteQuestion('mcq', ${i})">🗑️ Delete</button>
+                    </div>
+                `;
+                
+                card.setAttribute('data-type', 'mcq');
+                card.setAttribute('data-index', i);
+                container.appendChild(card);
+            });
+        }
+        
+        function renderTrueFalse() {
+            const container = document.getElementById('tfTab');
+            container.innerHTML = '<h2 style="margin-bottom: 20px;">True/False Questions</h2>';
+            
+            questionBank.trueFalse.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${i + 1}</span>
+                        ${q.difficulty ? `<span class="difficulty ${q.difficulty}">${q.difficulty}</span>` : ''}
+                    </div>
+                    <div class="question-text">${q.statement}</div>
+                    <div class="tf-answer ${q.answer ? 'tf-true' : 'tf-false'}">
+                        Answer: ${q.answer ? 'TRUE' : 'FALSE'}
+                    </div>
+                    <div style="margin-top: 10px; color: rgba(255, 255, 255, 0.6); font-size: 14px;">
+                        ${q.explanation}
+                    </div>
+                    <div class="edit-controls">
+                        <button class="edit-btn" onclick="editTrueFalse(${i})">✏️ Edit</button>
+                        <button class="edit-btn" onclick="regenerateSingleQuestion('tf', ${i})">🔄 Regenerate</button>
+                        <button class="edit-btn delete-btn" onclick="deleteQuestion('tf', ${i})">🗑️ Delete</button>
+                    </div>
+                `;
+                
+                card.setAttribute('data-type', 'tf');
+                card.setAttribute('data-index', i);
+                container.appendChild(card);
+            });
+        }
+        
+        function renderShortAnswer() {
+            const container = document.getElementById('saTab');
+            container.innerHTML = '<h2 style="margin-bottom: 20px;">Short Answer Questions</h2>';
+            
+            questionBank.shortAnswer.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${i + 1}</span>
+                        ${q.difficulty ? `<span class="difficulty ${q.difficulty}">${q.difficulty}</span>` : ''}
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="correct-answer"><strong>Expected Answer:</strong> ${q.expectedAnswer}</div>
+                    <div class="points">Points: ${q.points}</div>
+                    <div class="edit-controls">
+                        <button class="edit-btn" onclick="editShortAnswer(${i})">✏️ Edit</button>
+                        <button class="edit-btn delete-btn" onclick="deleteQuestion('sa', ${i})">🗑️ Delete</button>
+                    </div>
+                `;
+                
+                card.setAttribute('data-type', 'sa');
+                card.setAttribute('data-index', i);
+                container.appendChild(card);
+            });
+        }
+        
+        function renderFillInBlanks() {
+            const container = document.getElementById('fibTab');
+            container.innerHTML = '<h2 style="margin-bottom: 20px;">Fill in the Blanks</h2>';
+            
+            questionBank.fillInBlanks.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${i + 1}</span>
+                        ${q.difficulty ? `<span class="difficulty ${q.difficulty}">${q.difficulty}</span>` : ''}
+                    </div>
+                    <div class="question-text">${q.sentence}</div>
+                    <div class="correct-answer"><strong>Answer:</strong> ${q.answer}</div>
+                    <div class="points">Points: ${q.points}</div>
+                    <div class="edit-controls">
+                        <button class="edit-btn" onclick="editFillInBlank(${i})">✏️ Edit</button>
+                        <button class="edit-btn delete-btn" onclick="deleteQuestion('fib', ${i})">🗑️ Delete</button>
+                    </div>
+                `;
+                
+                card.setAttribute('data-type', 'fib');
+                card.setAttribute('data-index', i);
+                container.appendChild(card);
+            });
+        }
+        
+        function renderAllTab() {
+            const container = document.getElementById('allTab');
+            container.innerHTML = `
+                <h2 style="margin-bottom: 20px;">Complete Question Bank</h2>
+                ${document.getElementById('mcqTab').innerHTML}
+                <hr style="border: 1px solid rgba(255, 255, 255, 0.2); margin: 40px 0;">
+                ${document.getElementById('tfTab').innerHTML}
+                <hr style="border: 1px solid rgba(255, 255, 255, 0.2); margin: 40px 0;">
+                ${document.getElementById('saTab').innerHTML}
+                <hr style="border: 1px solid rgba(255, 255, 255, 0.2); margin: 40px 0;">
+                ${document.getElementById('fibTab').innerHTML}
+            `;
+        }
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            
+            if (tabName === 'mcq') document.getElementById('mcqTab').classList.add('active');
+            else if (tabName === 'tf') document.getElementById('tfTab').classList.add('active');
+            else if (tabName === 'sa') document.getElementById('saTab').classList.add('active');
+            else if (tabName === 'fib') document.getElementById('fibTab').classList.add('active');
+            else if (tabName === 'all') document.getElementById('allTab').classList.add('active');
+        }
+        
+        function downloadQuestionBank() {
+            alert('To save as PDF, use the Print button and select "Save as PDF" as your printer.');
+            window.print();
+        }
+        
+        function toggleAnswers() {
+            answersVisible = !answersVisible;
+            const btn = document.getElementById('toggleAnswersBtn');
+            
+            // Get all answer elements
+            const correctAnswers = document.querySelectorAll('.correct-answer');
+            const tfAnswers = document.querySelectorAll('.tf-answer');
+            const explanations = document.querySelectorAll('.mcq-card > div:last-child');
+            
+            if (answersVisible) {
+                // Show answers
+                btn.textContent = 'Hide Answers';
+                correctAnswers.forEach(el => el.classList.remove('answer-hidden'));
+                tfAnswers.forEach(el => el.classList.remove('answer-hidden'));
+                document.querySelectorAll('.mcq-card').forEach(card => {
+                    const lastDiv = card.querySelector('div:last-child');
+                    if (lastDiv && lastDiv.style && lastDiv.textContent.includes('color: rgba(255, 255, 255, 0.6)')) {
+                        lastDiv.classList.remove('answer-hidden');
+                    }
+                });
+            } else {
+                // Hide answers
+                btn.textContent = 'Show Answers';
+                correctAnswers.forEach(el => el.classList.add('answer-hidden'));
+                tfAnswers.forEach(el => el.classList.add('answer-hidden'));
+                document.querySelectorAll('.mcq-card').forEach(card => {
+                    const lastDiv = card.querySelector('div:last-child');
+                    if (lastDiv && lastDiv.style && lastDiv.textContent.includes('color: rgba(255, 255, 255, 0.6)')) {
+                        lastDiv.classList.add('answer-hidden');
+                    }
+                });
+            }
+        }
+        
+        function toggleEditMode() {
+            editMode = !editMode;
+            const btn = document.getElementById('editModeBtn');
+            const container = document.querySelector('.container');
+            
+            if (editMode) {
+                btn.textContent = 'Exit Edit Mode';
+                btn.style.background = 'rgba(255, 150, 100, 0.3)';
+                container.classList.add('edit-mode');
+            } else {
+                btn.textContent = 'Edit Questions';
+                btn.style.background = 'rgba(100, 150, 255, 0.2)';
+                container.classList.remove('edit-mode');
+            }
+        }
+        
+        function editMCQ(index) {
+            const q = questionBank.multipleChoice[index];
+            currentEditingQuestion = { type: 'mcq', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Question:</label>
+                <textarea class="edit-textarea" id="editQuestion">${q.question}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Options:</label>
+                ${q.options.map((opt, i) => `
+                    <input type="text" class="edit-input" id="editOption${i}" value="${opt}" placeholder="Option ${String.fromCharCode(65 + i)}">
+                `).join('')}
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Correct Answer:</label>
+                <select class="edit-input" id="editCorrectAnswer">
+                    ${q.options.map((opt, i) => `
+                        <option value="${opt}" ${opt === q.correctAnswer ? 'selected' : ''}>${String.fromCharCode(65 + i)}. ${opt}</option>
+                    `).join('')}
+                </select>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveMCQEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveMCQEdit() {
+            const { type, index } = currentEditingQuestion;
+            
+            const question = document.getElementById('editQuestion').value;
+            const options = [
+                document.getElementById('editOption0').value,
+                document.getElementById('editOption1').value,
+                document.getElementById('editOption2').value,
+                document.getElementById('editOption3').value
+            ];
+            const correctAnswer = document.getElementById('editCorrectAnswer').value;
+            
+            questionBank.multipleChoice[index].question = question;
+            questionBank.multipleChoice[index].options = options;
+            questionBank.multipleChoice[index].correctAnswer = correctAnswer;
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            currentEditingQuestion = null;
+        }
+        
+        function regenerateSingleQuestion(type, index) {
+            if (!confirm('Regenerate this question? This will replace the current question with a new one.')) {
+                return;
+            }
+            
+            // Simple regeneration - in a real app, you'd call the AI API again
+            const originalContent = localStorage.getItem('originalContent') || '';
+            
+            if (type === 'mcq') {
+                const sentences = originalContent.split(/[.!?]+/).filter(s => s.trim().length > 15);
+                const mainTopic = questionBank.topic;
+                
+                if (sentences.length > index) {
+                    const sentence = sentences[index].trim();
+                    questionBank.multipleChoice[index] = {
+                        question: `What does the content state about ${mainTopic}?`,
+                        options: [
+                            sentence.length > 90 ? sentence.substring(0, 87) + '...' : sentence,
+                            'This is not mentioned in the content',
+                            'The opposite is stated',
+                            'This contradicts the main idea'
+                        ].sort(() => Math.random() - 0.5),
+                        correctAnswer: sentence.length > 90 ? sentence.substring(0, 87) + '...' : sentence,
+                        difficulty: questionBank.multipleChoice[index].difficulty,
+                        bloomLevel: 'Understand'
+                    };
+                }
+            }
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            renderAllQuestions();
+        }
+        
+        function deleteQuestion(type, index) {
+            if (!confirm('Are you sure you want to delete this question?')) {
+                return;
+            }
+            
+            if (type === 'mcq') {
+                questionBank.multipleChoice.splice(index, 1);
+            } else if (type === 'tf') {
+                questionBank.trueFalse.splice(index, 1);
+            } else if (type === 'sa') {
+                questionBank.shortAnswer.splice(index, 1);
+            } else if (type === 'fib') {
+                questionBank.fillInBlanks.splice(index, 1);
+            }
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            renderAllQuestions();
+            
+            // Update counts
+            document.getElementById('mcqCount').textContent = questionBank.multipleChoice.length;
+            document.getElementById('tfCount').textContent = questionBank.trueFalse.length;
+            document.getElementById('saCount').textContent = questionBank.shortAnswer.length;
+            document.getElementById('fibCount').textContent = questionBank.fillInBlanks.length;
+        }
+        
+        function addCustomQuestion() {
+            const type = prompt('Enter question type:\n1 = Multiple Choice\n2 = True/False\n3 = Short Answer\n4 = Fill in Blanks');
+            
+            if (type === '1') {
+                const question = prompt('Enter the question:');
+                if (!question) return;
+                
+                const optA = prompt('Option A:');
+                const optB = prompt('Option B:');
+                const optC = prompt('Option C:');
+                const optD = prompt('Option D:');
+                const correct = prompt('Which option is correct? (A/B/C/D)').toUpperCase();
+                
+                const options = [optA, optB, optC, optD];
+                const correctAnswer = options[correct.charCodeAt(0) - 65];
+                
+                questionBank.multipleChoice.push({
+                    question: question,
+                    options: options,
+                    correctAnswer: correctAnswer,
+                    difficulty: 'Medium',
+                    bloomLevel: 'Understand'
+                });
+                
+                document.getElementById('mcqCount').textContent = questionBank.multipleChoice.length;
+            } else if (type === '2') {
+                const statement = prompt('Enter the statement:');
+                if (!statement) return;
+                
+                const answer = confirm('Is this statement TRUE? (OK = True, Cancel = False)');
+                
+                questionBank.trueFalse.push({
+                    statement: statement,
+                    answer: answer,
+                    explanation: 'Custom question added by user',
+                    difficulty: 'Medium'
+                });
+                
+                document.getElementById('tfCount').textContent = questionBank.trueFalse.length;
+            }
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            renderAllQuestions();
+        }
+        
+        function showSaveBar() {
+            document.getElementById('saveChangesBar').classList.add('show');
+        }
+        
+        function editTrueFalse(index) {
+            const q = questionBank.trueFalse[index];
+            currentEditingQuestion = { type: 'tf', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Statement:</label>
+                <textarea class="edit-textarea" id="editStatement">${q.statement}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Correct Answer:</label>
+                <select class="edit-input" id="editTFAnswer">
+                    <option value="true" ${q.answer === true ? 'selected' : ''}>True</option>
+                    <option value="false" ${q.answer === false ? 'selected' : ''}>False</option>
+                </select>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Explanation:</label>
+                <textarea class="edit-textarea" id="editExplanation">${q.explanation || ''}</textarea>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveTrueFalseEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveTrueFalseEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.trueFalse[index].statement = document.getElementById('editStatement').value;
+            questionBank.trueFalse[index].answer = document.getElementById('editTFAnswer').value === 'true';
+            questionBank.trueFalse[index].explanation = document.getElementById('editExplanation').value;
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function editShortAnswer(index) {
+            const q = questionBank.shortAnswer[index];
+            currentEditingQuestion = { type: 'sa', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Question:</label>
+                <textarea class="edit-textarea" id="editSAQuestion">${q.question}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Sample Answer:</label>
+                <textarea class="edit-textarea" id="editSampleAnswer">${q.sampleAnswer}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Points:</label>
+                <input type="number" class="edit-input" id="editPoints" value="${q.points}" min="1" max="20">
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveShortAnswerEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveShortAnswerEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.shortAnswer[index].question = document.getElementById('editSAQuestion').value;
+            questionBank.shortAnswer[index].sampleAnswer = document.getElementById('editSampleAnswer').value;
+            questionBank.shortAnswer[index].points = parseInt(document.getElementById('editPoints').value);
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function editFillInBlank(index) {
+            const q = questionBank.fillInBlanks[index];
+            currentEditingQuestion = { type: 'fib', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Question (use _____ for blanks):</label>
+                <textarea class="edit-textarea" id="editFIBQuestion">${q.question}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Answer:</label>
+                <input type="text" class="edit-input" id="editFIBAnswer" value="${q.answer}">
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveFillInBlankEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveFillInBlankEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.fillInBlanks[index].question = document.getElementById('editFIBQuestion').value;
+            questionBank.fillInBlanks[index].answer = document.getElementById('editFIBAnswer').value;
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function saveAllChanges() {
+            localStorage.setItem('questionBank', JSON.stringify(questionBank));
+            hasUnsavedChanges = false;
+            document.getElementById('saveChangesBar').classList.remove('show');
+            alert('All changes saved successfully!');
+        }
+        
+        function editTrueFalse(index) {
+            const q = questionBank.trueFalse[index];
+            currentEditingQuestion = { type: 'tf', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Statement:</label>
+                <textarea class="edit-textarea" id="editStatement">${q.statement}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Correct Answer:</label>
+                <select class="edit-input" id="editTFAnswer">
+                    <option value="true" ${q.answer === true ? 'selected' : ''}>True</option>
+                    <option value="false" ${q.answer === false ? 'selected' : ''}>False</option>
+                </select>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Explanation:</label>
+                <textarea class="edit-textarea" id="editExplanation">${q.explanation || ''}</textarea>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveTrueFalseEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveTrueFalseEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.trueFalse[index].statement = document.getElementById('editStatement').value;
+            questionBank.trueFalse[index].answer = document.getElementById('editTFAnswer').value === 'true';
+            questionBank.trueFalse[index].explanation = document.getElementById('editExplanation').value;
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function editShortAnswer(index) {
+            const q = questionBank.shortAnswer[index];
+            currentEditingQuestion = { type: 'sa', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Question:</label>
+                <textarea class="edit-textarea" id="editSAQuestion">${q.question}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Expected Answer:</label>
+                <textarea class="edit-textarea" id="editExpectedAnswer">${q.expectedAnswer}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Points:</label>
+                <input type="number" class="edit-input" id="editPoints" value="${q.points}" min="1" max="20">
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveShortAnswerEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveShortAnswerEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.shortAnswer[index].question = document.getElementById('editSAQuestion').value;
+            questionBank.shortAnswer[index].expectedAnswer = document.getElementById('editExpectedAnswer').value;
+            questionBank.shortAnswer[index].points = parseInt(document.getElementById('editPoints').value);
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function editFillInBlank(index) {
+            const q = questionBank.fillInBlanks[index];
+            currentEditingQuestion = { type: 'fib', index: index };
+            
+            const modalContent = document.getElementById('editModalContent');
+            modalContent.innerHTML = `
+                <label style="display: block; margin-bottom: 10px; color: rgba(255, 255, 255, 0.8);">Question (use _____ for blanks):</label>
+                <textarea class="edit-textarea" id="editFIBSentence">${q.sentence}</textarea>
+                
+                <label style="display: block; margin-bottom: 10px; margin-top: 15px; color: rgba(255, 255, 255, 0.8);">Answer:</label>
+                <input type="text" class="edit-input" id="editFIBAnswer" value="${q.answer}">
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="saveFillInBlankEdit()">Save Changes</button>
+                    <button class="btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            `;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+        
+        function saveFillInBlankEdit() {
+            const { index } = currentEditingQuestion;
+            
+            questionBank.fillInBlanks[index].sentence = document.getElementById('editFIBSentence').value;
+            questionBank.fillInBlanks[index].answer = document.getElementById('editFIBAnswer').value;
+            
+            hasUnsavedChanges = true;
+            showSaveBar();
+            closeEditModal();
+            renderAllQuestions();
+        }
+        
+        function regenerateQuestion() {
+            alert('Select a question in Edit Mode and click the Regenerate button on that question.');
+        }
+        
+        // Library Functions
+        function openLibrary() {
+            loadLibrary();
+            document.getElementById('libraryModal').style.display = 'block';
+        }
+        
+        function closeLibrary() {
+            document.getElementById('libraryModal').style.display = 'none';
+        }
+        
+        function saveToLibrary() {
+            document.getElementById('libraryTitle').value = questionBank.topic || '';
+            document.getElementById('libraryTags').value = '';
+            document.getElementById('libraryDescription').value = '';
+            document.getElementById('saveLibraryModal').style.display = 'block';
+        }
+        
+        function closeSaveLibrary() {
+            document.getElementById('saveLibraryModal').style.display = 'none';
+        }
+        
+        function confirmSaveToLibrary() {
+            const title = document.getElementById('libraryTitle').value.trim();
+            const tags = document.getElementById('libraryTags').value.split(',').map(t => t.trim()).filter(t => t);
+            const description = document.getElementById('libraryDescription').value.trim();
+            
+            if (!title) {
+                alert('Please enter a title');
+                return;
+            }
+            
+            const library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            
+            const libraryItem = {
+                id: Date.now(),
+                title: title,
+                topic: questionBank.topic,
+                tags: tags,
+                description: description,
+                questionBank: questionBank,
+                savedDate: new Date().toISOString(),
+                totalQuestions: questionBank.multipleChoice.length + questionBank.trueFalse.length + questionBank.shortAnswer.length + questionBank.fillInBlanks.length
+            };
+            
+            library.unshift(libraryItem);
+            localStorage.setItem('questionBankLibrary', JSON.stringify(library));
+            
+            closeSaveLibrary();
+            alert('Question bank saved to library!');
+            loadLibrary();
+        }
+        
+        function loadLibrary() {
+            const library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            const container = document.getElementById('libraryContent');
+            
+            if (library.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.6); padding: 40px;">No saved question banks yet. Save your current bank to get started!</p>';
+                return;
+            }
+            
+            container.innerHTML = library.map(item => `
+                <div class="library-item" data-id="${item.id}">
+                    <div class="library-item-header">
+                        <div>
+                            <h3 class="library-item-title">${item.title}</h3>
+                            <div class="library-item-meta">
+                                📅 ${new Date(item.savedDate).toLocaleDateString()} at ${new Date(item.savedDate).toLocaleTimeString()}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${item.description ? `<p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 10px;">${item.description}</p>` : ''}
+                    
+                    <div class="library-item-stats">
+                        <span>📝 ${item.totalQuestions} questions</span>
+                        <span>📚 Topic: ${item.topic || 'General'}</span>
+                    </div>
+                    
+                    ${item.tags.length > 0 ? `
+                        <div class="library-tags">
+                            ${item.tags.map(tag => `<span class="library-tag">${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="library-actions">
+                        <button class="library-btn" onclick="loadFromLibrary(${item.id})">📂 Load</button>
+                        <button class="library-btn" onclick="exportLibraryItem(${item.id})">💾 Export</button>
+                        <button class="library-btn delete" onclick="deleteFromLibrary(${item.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterLibrary() {
+            const search = document.getElementById('librarySearch').value.toLowerCase();
+            const items = document.querySelectorAll('.library-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+        
+        function loadFromLibrary(id) {
+            const library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            const item = library.find(i => i.id === id);
+            
+            if (item) {
+                if (confirm(`Load "${item.title}"? This will replace the current question bank.`)) {
+                    localStorage.setItem('questionBank', JSON.stringify(item.questionBank));
+                    closeLibrary();
+                    location.reload();
+                }
+            }
+        }
+        
+        function exportLibraryItem(id) {
+            const library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            const item = library.find(i => i.id === id);
+            
+            if (item) {
+                const dataStr = JSON.stringify(item, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${item.title.replace(/[^a-z0-9]/gi, '_')}_${item.id}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+        
+        function deleteFromLibrary(id) {
+            if (!confirm('Delete this question bank from library?')) {
+                return;
+            }
+            
+            let library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            library = library.filter(i => i.id !== id);
+            localStorage.setItem('questionBankLibrary', JSON.stringify(library));
+            loadLibrary();
+        }
+        
+        // Export Functions
+        function openExportMenu() {
+            document.getElementById('exportModal').style.display = 'block';
+        }
+        
+        function closeExportMenu() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
+        
+        function exportAsWord() {
+            const title = questionBank.topic || 'Question Bank';
+            const timestamp = new Date().toLocaleDateString();
+            
+            let content = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>`;
+            content += `<head><meta charset='utf-8'><title>${title}</title></head><body>`;
+            content += `<h1 style='text-align: center;'>${title}</h1>`;
+            content += `<p style='text-align: center; color: gray;'>Generated on ${timestamp}</p>`;
+            content += `<hr>`;
+            
+            // Multiple Choice
+            if (questionBank.multipleChoice.length > 0) {
+                content += `<h2>Multiple Choice Questions (${questionBank.multipleChoice.length})</h2>`;
+                questionBank.multipleChoice.forEach((q, i) => {
+                    content += `<p><strong>Question ${i + 1}:</strong> ${q.question}</p>`;
+                    content += `<ul>`;
+                    q.options.forEach((opt, j) => {
+                        const letter = String.fromCharCode(65 + j);
+                        const isCorrect = opt === q.correctAnswer;
+                        content += `<li${isCorrect ? " style='background: #d4edda; font-weight: bold;'" : ''}>${letter}. ${opt}</li>`;
+                    });
+                    content += `</ul>`;
+                    content += `<p style='color: green;'><strong>Answer: ${q.correctAnswer}</strong></p>`;
+                    if (q.difficulty) content += `<p style='color: gray; font-size: 12px;'>Difficulty: ${q.difficulty}</p>`;
+                    if (q.bloomLevel) content += `<p style='color: blue; font-size: 12px;'>Bloom's Level: ${q.bloomLevel}</p>`;
+                    content += `<br>`;
+                });
+            }
+            
+            // True/False
+            if (questionBank.trueFalse.length > 0) {
+                content += `<h2>True/False Questions (${questionBank.trueFalse.length})</h2>`;
+                questionBank.trueFalse.forEach((q, i) => {
+                    content += `<p><strong>Question ${i + 1}:</strong> ${q.statement}</p>`;
+                    content += `<p style='color: green;'><strong>Answer: ${q.answer ? 'TRUE' : 'FALSE'}</strong></p>`;
+                    if (q.explanation) content += `<p style='font-style: italic;'>${q.explanation}</p>`;
+                    content += `<br>`;
+                });
+            }
+            
+            // Short Answer
+            if (questionBank.shortAnswer.length > 0) {
+                content += `<h2>Short Answer Questions (${questionBank.shortAnswer.length})</h2>`;
+                questionBank.shortAnswer.forEach((q, i) => {
+                    content += `<p><strong>Question ${i + 1}:</strong> ${q.question}</p>`;
+                    content += `<p style='color: green;'><strong>Expected Answer:</strong> ${q.expectedAnswer}</p>`;
+                    content += `<p style='color: gray;'>Points: ${q.points}</p><br>`;
+                });
+            }
+            
+            // Fill in Blanks
+            if (questionBank.fillInBlanks.length > 0) {
+                content += `<h2>Fill in the Blanks (${questionBank.fillInBlanks.length})</h2>`;
+                questionBank.fillInBlanks.forEach((q, i) => {
+                    content += `<p><strong>Question ${i + 1}:</strong> ${q.sentence}</p>`;
+                    content += `<p style='color: green;'><strong>Answer:</strong> ${q.answer}</p><br>`;
+                });
+            }
+            
+            content += `</body></html>`;
+            
+            const blob = new Blob([content], { type: 'application/vnd.ms-word' });
+            downloadFile(blob, `${title.replace(/[^a-z0-9]/gi, '_')}_QuestionBank.doc`);
+            closeExportMenu();
+        }
+        
+        function exportAsJSON() {
+            const dataStr = JSON.stringify(questionBank, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const title = questionBank.topic || 'QuestionBank';
+            downloadFile(blob, `${title.replace(/[^a-z0-9]/gi, '_')}.json`);
+            closeExportMenu();
+        }
+        
+        function exportAsCSV() {
+            let csv = 'Type,Question,Answer,Option A,Option B,Option C,Option D,Difficulty,Points\n';
+            
+            // MCQ
+            questionBank.multipleChoice.forEach(q => {
+                const row = [
+                    'Multiple Choice',
+                    `"${q.question.replace(/"/g, '""')}"`,
+                    `"${q.correctAnswer.replace(/"/g, '""')}"`,
+                    ...q.options.map(o => `"${o.replace(/"/g, '""')}"`),
+                    q.difficulty || '',
+                    ''
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            // True/False
+            questionBank.trueFalse.forEach(q => {
+                const row = [
+                    'True/False',
+                    `"${q.statement.replace(/"/g, '""')}"`,
+                    q.answer ? 'TRUE' : 'FALSE',
+                    '', '', '', '',
+                    q.difficulty || '',
+                    ''
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            // Short Answer
+            questionBank.shortAnswer.forEach(q => {
+                const row = [
+                    'Short Answer',
+                    `"${q.question.replace(/"/g, '""')}"`,
+                    `"${q.expectedAnswer.replace(/"/g, '""')}"`,
+                    '', '', '', '',
+                    q.difficulty || '',
+                    q.points || ''
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            // Fill in Blanks
+            questionBank.fillInBlanks.forEach(q => {
+                const row = [
+                    'Fill in Blanks',
+                    `"${q.sentence.replace(/"/g, '""')}"`,
+                    `"${q.answer.replace(/"/g, '""')}"`,
+                    '', '', '', '',
+                    q.difficulty || '',
+                    q.points || ''
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const title = questionBank.topic || 'QuestionBank';
+            downloadFile(blob, `${title.replace(/[^a-z0-9]/gi, '_')}.csv`);
+            closeExportMenu();
+        }
+        
+        function exportAnswerKey() {
+            // Create a simplified answer key view
+            const container = document.querySelector('.container');
+            
+            // Hide all tabs and button groups temporarily
+            const tabs = document.querySelector('.tabs');
+            const stats = document.querySelector('.stats');
+            const buttonGroup = document.querySelector('.button-group');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.style.display = 'none';
+            stats.style.display = 'none';
+            buttonGroup.style.display = 'none';
+            tabContents.forEach(tc => tc.style.display = 'none');
+            
+            // Make sure all answers are visible
+            document.querySelectorAll('.correct-answer, .tf-answer').forEach(el => {
+                el.classList.remove('answer-hidden');
+                el.style.display = 'block';
+            });
+            
+            // Hide options, show only correct answers
+            document.querySelectorAll('.options').forEach(el => el.style.display = 'none');
+            
+            // Add answer key header
+            const header = document.createElement('div');
+            header.id = 'answerKeyHeader';
+            header.innerHTML = '<h1 style="text-align: center; margin: 20px 0; color: white;">🔑 Answer Key</h1><p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 16px;">Topic: ' + (questionBank.topic || 'General') + '</p><p style="text-align: center; color: rgba(255,255,255,0.5); font-size: 14px;">Generated on ' + new Date().toLocaleDateString() + '</p><hr style="border-color: rgba(255,255,255,0.2); margin: 30px 0;">';
+            container.insertBefore(header, container.firstChild);
+            
+            // Show all tabs content for printing
+            document.getElementById('mcqTab').style.display = 'block';
+            document.getElementById('tfTab').style.display = 'block';
+            document.getElementById('saTab').style.display = 'block';
+            document.getElementById('fibTab').style.display = 'block';
+            
+            setTimeout(() => {
+                window.print();
+                
+                // Restore after print dialog opens
+                setTimeout(() => {
+                    tabs.style.display = '';
+                    stats.style.display = '';
+                    buttonGroup.style.display = '';
+                    document.querySelectorAll('.options').forEach(el => el.style.display = '');
+                    tabContents.forEach(tc => tc.style.display = '');
+                    document.getElementById('mcqTab').classList.add('active');
+                    header.remove();
+                }, 500);
+            }, 100);
+            
+            closeExportMenu();
+        }
+        
+        function exportQuestionsOnly() {
+            // Hide UI elements
+            const container = document.querySelector('.container');
+            const tabs = document.querySelector('.tabs');
+            const stats = document.querySelector('.stats');
+            const buttonGroup = document.querySelector('.button-group');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.style.display = 'none';
+            stats.style.display = 'none';
+            buttonGroup.style.display = 'none';
+            tabContents.forEach(tc => tc.style.display = 'none');
+            
+            // Hide all answers and explanations
+            const answers = document.querySelectorAll('.correct-answer, .tf-answer, .explanation');
+            answers.forEach(el => el.style.display = 'none');
+            
+            // Hide Bloom's tags and difficulty badges for cleaner look
+            document.querySelectorAll('.bloom-tag, .difficulty').forEach(el => el.style.display = 'none');
+            
+            // Add header
+            const header = document.createElement('div');
+            header.id = 'questionsOnlyHeader';
+            header.innerHTML = '<h1 style="text-align: center; margin: 20px 0; color: white;">❓ Question Bank</h1><p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 16px;">Topic: ' + (questionBank.topic || 'General') + '</p><p style="text-align: center; color: rgba(255,255,255,0.5); font-size: 14px;">Name: _________________ Date: _________________</p><hr style="border-color: rgba(255,255,255,0.2); margin: 30px 0;">';
+            container.insertBefore(header, container.firstChild);
+            
+            // Show all tabs content for printing
+            document.getElementById('mcqTab').style.display = 'block';
+            document.getElementById('tfTab').style.display = 'block';
+            document.getElementById('saTab').style.display = 'block';
+            document.getElementById('fibTab').style.display = 'block';
+            
+            setTimeout(() => {
+                window.print();
+                
+                // Restore after print dialog opens
+                setTimeout(() => {
+                    tabs.style.display = '';
+                    stats.style.display = '';
+                    buttonGroup.style.display = '';
+                    answers.forEach(el => el.style.display = '');
+                    document.querySelectorAll('.bloom-tag, .difficulty').forEach(el => el.style.display = '');
+                    tabContents.forEach(tc => tc.style.display = '');
+                    document.getElementById('mcqTab').classList.add('active');
+                    header.remove();
+                }, 500);
+            }, 100);
+            
+            closeExportMenu();
+        }
+        
+        function downloadFile(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Share Functions
+        function openShareMenu() {
+            // Pre-fill with question bank topic
+            document.getElementById('customShareName').value = questionBank.topic || '';
+            
+            const shareCode = generateShareCode();
+            const shareLink = generateShareLink(shareCode);
+            
+            document.getElementById('shareCodeDisplay').value = shareCode;
+            document.getElementById('shareLinkDisplay').value = shareLink;
+            
+            // Generate QR Code
+            generateQRCode(shareLink);
+            
+            document.getElementById('shareModal').style.display = 'block';
+        }
+        
+        function generateNewShareCode() {
+            const shareCode = generateShareCode();
+            const shareLink = generateShareLink(shareCode);
+            
+            document.getElementById('shareCodeDisplay').value = shareCode;
+            document.getElementById('shareLinkDisplay').value = shareLink;
+            
+            // Regenerate QR Code
+            generateQRCode(shareLink);
+            
+            showCopyNotification('New share code generated!');
+        }
+        
+        function closeShareMenu() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+        
+        function generateShareCode() {
+            // Get custom name
+            const customName = document.getElementById('customShareName').value.trim();
+            
+            // Compress and encode question bank data
+            const data = JSON.stringify(questionBank);
+            const compressed = btoa(encodeURIComponent(data));
+            
+            // Store in a temporary share storage with unique ID
+            const shareId = 'QB_' + Date.now().toString(36) + Math.random().toString(36).substr(2, 5).toUpperCase();
+            
+            // Store in localStorage with expiry (7 days)
+            const shareData = {
+                questionBank: questionBank,
+                customName: customName || questionBank.topic || 'Question Bank',
+                created: Date.now(),
+                expires: Date.now() + (7 * 24 * 60 * 60 * 1000)
+            };
+            
+            localStorage.setItem('share_' + shareId, JSON.stringify(shareData));
+            
+            return shareId;
+        }
+        
+        function generateShareLink(shareCode) {
+            const baseUrl = window.location.origin + window.location.pathname.replace('question-bank.html', '');
+            return baseUrl + 'shared.html?code=' + shareCode;
+        }
+        
+        function copyShareCode() {
+            const codeInput = document.getElementById('shareCodeDisplay');
+            codeInput.select();
+            document.execCommand('copy');
+            showCopyNotification('Share code copied!');
+        }
+        
+        function copyShareLink() {
+            const linkInput = document.getElementById('shareLinkDisplay');
+            linkInput.select();
+            document.execCommand('copy');
+            showCopyNotification('Share link copied!');
+        }
+        
+        function showCopyNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'copy-notification';
+            notification.textContent = '✓ ' + message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+        
+        function generateQRCode(text) {
+            const canvas = document.getElementById('qrCodeCanvas');
+            const size = 256;
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Simple QR code generation using QR Code API
+            const ctx = canvas.getContext('2d');
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}`;
+            
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+            };
+            img.src = qrUrl;
+        }
+        
+        function downloadQRCode() {
+            const canvas = document.getElementById('qrCodeCanvas');
+            canvas.toBlob(function(blob) {
+                const title = questionBank.topic || 'QuestionBank';
+                downloadFile(blob, `${title.replace(/[^a-z0-9]/gi, '_')}_QRCode.png`);
+            });
+        }
+        
+        function openQuizSetup() {
+            document.getElementById('quizSetupModal').style.display = 'block';
+        }
+        
+        function closeQuizSetup() {
+            document.getElementById('quizSetupModal').style.display = 'none';
+        }
+        
+        function startQuizFromBank() {
+            // Get settings and pass to student-quiz.html via localStorage
+            const quizSettings = {
+                includeMCQ: document.getElementById('bankIncludeMCQ').checked,
+                includeTF: document.getElementById('bankIncludeTF').checked,
+                timeLimit: parseInt(document.getElementById('bankTimeLimit').value) || 0,
+                instantFeedback: document.getElementById('bankInstantFeedback').checked,
+                shuffleQuestions: document.getElementById('bankShuffleQuestions').checked
+            };
+            
+            localStorage.setItem('quizSettings', JSON.stringify(quizSettings));
+            window.location.href = 'student-quiz.html';
+        }
+    </script>
+</body>
+</html>

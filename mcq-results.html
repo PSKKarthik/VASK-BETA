@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated MCQs</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #000000;
+            color: white;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+        }
+        
+        .original-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .original-content h3 {
+            margin-top: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .original-content p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin: 10px 0 0 0;
+        }
+        
+        .mcq-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .mcq-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .question-number {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.5;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+        
+        .option.correct {
+            background: rgba(100, 255, 150, 0.2);
+            border-color: rgba(100, 255, 150, 0.5);
+        }
+        
+        .option.incorrect {
+            background: rgba(255, 100, 100, 0.2);
+            border-color: rgba(255, 100, 100, 0.5);
+        }
+        
+        .option-label {
+            font-weight: 500;
+            margin-right: 10px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 400;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-primary {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(100, 150, 255, 0.3);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 28px;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+        
+        .score-display.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generated MCQs</h1>
+        <p class="subtitle">Multiple Choice Questions based on your content</p>
+        
+        <div class="original-content">
+            <h3>Original Content:</h3>
+            <p id="originalText"></p>
+        </div>
+        
+        <div id="mcqContainer"></div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="checkAnswers()">Submit Answers</button>
+            <button class="btn" onclick="window.location.href='create.html'">Create New</button>
+            <button class="btn" onclick="window.location.href='index.html'">Home</button>
+        </div>
+        
+        <div id="scoreDisplay" class="score-display"></div>
+    </div>
+    
+    <script>
+        let mcqs = [];
+        let userAnswers = {};
+        
+        window.onload = function() {
+            const storedMCQs = localStorage.getItem('generatedMCQs');
+            const originalContent = localStorage.getItem('originalContent');
+            
+            if (!storedMCQs) {
+                alert('No MCQs found. Please generate MCQs first.');
+                window.location.href = 'create.html';
+                return;
+            }
+            
+            mcqs = JSON.parse(storedMCQs);
+            document.getElementById('originalText').textContent = originalContent || 'Content not available';
+            
+            renderMCQs();
+        };
+        
+        function renderMCQs() {
+            const container = document.getElementById('mcqContainer');
+            container.innerHTML = '';
+            
+            mcqs.forEach((mcq, index) => {
+                const mcqCard = document.createElement('div');
+                mcqCard.className = 'mcq-card';
+                
+                let optionsHTML = '';
+                mcq.options.forEach((option, optIndex) => {
+                    const optionLabel = String.fromCharCode(65 + optIndex); // A, B, C, D
+                    optionsHTML += `
+                        <div class="option" onclick="selectOption(${index}, '${option.replace(/'/g, "\\'")}', this)">
+                            <span class="option-label">${optionLabel}.</span>
+                            <span>${option}</span>
+                        </div>
+                    `;
+                });
+                
+                mcqCard.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${mcq.question}</div>
+                    ${optionsHTML}
+                `;
+                
+                container.appendChild(mcqCard);
+            });
+        }
+        
+        function selectOption(questionIndex, answer, element) {
+            // Remove previous selection for this question
+            const card = element.parentElement;
+            const options = card.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            element.classList.add('selected');
+            
+            // Store user answer
+            userAnswers[questionIndex] = answer;
+        }
+        
+        function checkAnswers() {
+            let correct = 0;
+            
+            mcqs.forEach((mcq, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === mcq.correctAnswer;
+                
+                if (isCorrect) correct++;
+                
+                // Highlight correct and incorrect answers
+                const card = document.querySelectorAll('.mcq-card')[index];
+                const options = card.querySelectorAll('.option');
+                
+                options.forEach(option => {
+                    const optionText = option.textContent.substring(2).trim();
+                    
+                    if (optionText === mcq.correctAnswer) {
+                        option.classList.add('correct');
+                    } else if (optionText === userAnswer && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                    
+                    option.style.pointerEvents = 'none';
+                });
+            });
+            
+            const score = ((correct / mcqs.length) * 100).toFixed(1);
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <div>Your Score: <strong>${correct}/${mcqs.length}</strong></div>
+                <div style="font-size: 20px; margin-top: 10px; color: rgba(255, 255, 255, 0.7);">
+                    ${score}% - ${score >= 80 ? 'Excellent! 🎉' : score >= 60 ? 'Good Job! 👍' : 'Keep Practicing! 💪'}
+                </div>
+            `;
+            scoreDisplay.classList.add('show');
+            
+            // Disable submit button
+            event.target.disabled = true;
+            event.target.style.opacity = '0.5';
+            event.target.style.cursor = 'not-allowed';
+        }
+    </script>
+</body>
+</html>

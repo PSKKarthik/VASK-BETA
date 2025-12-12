@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Question Bank</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000000;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 100, 100, 0.9);
+            font-size: 18px;
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        .info-value {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-primary {
+            background: rgba(100, 150, 255, 0.3);
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(100, 150, 255, 0.4);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        .code-input-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .code-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            font-family: monospace;
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+        
+        .code-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Shared Question Bank</h1>
+        <p class="subtitle">Access shared educational content</p>
+        
+        <div id="loadingMessage" class="loading">
+            🔄 Loading question bank...
+        </div>
+        
+        <div id="codeInputSection" class="code-input-section" style="display: none;">
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">Enter the share code to load the question bank:</p>
+            <input type="text" class="code-input" id="codeInput" placeholder="Enter Share Code" maxlength="20">
+            <br>
+            <button class="btn btn-primary" onclick="loadFromCode()">Load Question Bank</button>
+        </div>
+        
+        <div id="errorMessage" style="display: none;"></div>
+        
+        <div id="content" style="display: none;">
+            <div class="info-box" id="infoBox"></div>
+            
+            <div class="stats" id="statsBox"></div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="viewQuestionBank()">✍️ Take Quiz</button>
+                <button class="btn" onclick="saveToMyLibrary()">💾 Save to My Library</button>
+                <a href="index.html" class="btn">🏠 Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let sharedQuestionBank = null;
+        
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const shareCode = urlParams.get('code');
+            
+            if (shareCode) {
+                loadSharedQuestionBank(shareCode);
+            } else {
+                // Show code input section
+                document.getElementById('loadingMessage').style.display = 'none';
+                document.getElementById('codeInputSection').style.display = 'block';
+            }
+        };
+        
+        function loadFromCode() {
+            const code = document.getElementById('codeInput').value.trim();
+            if (!code) {
+                showError('Please enter a share code');
+                return;
+            }
+            
+            loadSharedQuestionBank(code);
+        }
+        
+        function loadSharedQuestionBank(shareCode) {
+            document.getElementById('loadingMessage').style.display = 'block';
+            document.getElementById('codeInputSection').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Try to load from localStorage
+            const shareData = localStorage.getItem('share_' + shareCode);
+            
+            if (!shareData) {
+                showError('Invalid or expired share code. Share codes expire after 7 days.');
+                return;
+            }
+            
+            try {
+                const data = JSON.parse(shareData);
+                
+                // Check if expired
+                if (Date.now() > data.expires) {
+                    localStorage.removeItem('share_' + shareCode);
+                    showError('This share code has expired. Please request a new share link.');
+                    return;
+                }
+                
+                sharedQuestionBank = data.questionBank;
+                displayQuestionBank();
+                
+            } catch (e) {
+                console.error('Failed to load shared question bank:', e);
+                showError('Failed to load question bank. The share code may be corrupted.');
+            }
+        }
+        
+        function displayQuestionBank() {
+            document.getElementById('loadingMessage').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            
+            const qb = sharedQuestionBank;
+            const shareData = JSON.parse(localStorage.getItem('share_' + new URLSearchParams(window.location.search).get('code')) || '{}');
+            const customName = shareData.customName;
+            
+            const totalQuestions = qb.multipleChoice.length + qb.trueFalse.length + 
+                                   qb.shortAnswer.length + qb.fillInBlanks.length;
+            
+            // Update page title if custom name exists
+            if (customName) {
+                document.querySelector('h1').textContent = '📚 ' + customName;
+            }
+            
+            // Display info
+            document.getElementById('infoBox').innerHTML = `
+                ${customName ? `
+                <div class="info-row">
+                    <span class="info-label">Share Name</span>
+                    <span class="info-value">${customName}</span>
+                </div>
+                ` : ''}
+                <div class="info-row">
+                    <span class="info-label">Topic</span>
+                    <span class="info-value">${qb.topic || 'General'}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Difficulty</span>
+                    <span class="info-value">${qb.difficulty || 'Mixed'}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Total Questions</span>
+                    <span class="info-value">${totalQuestions}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Created</span>
+                    <span class="info-value">${new Date(qb.timestamp).toLocaleDateString()}</span>
+                </div>
+            `;
+            
+            // Display stats
+            document.getElementById('statsBox').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${qb.multipleChoice.length}</div>
+                    <div class="stat-label">Multiple Choice</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${qb.trueFalse.length}</div>
+                    <div class="stat-label">True/False</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${qb.shortAnswer.length}</div>
+                    <div class="stat-label">Short Answer</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${qb.fillInBlanks.length}</div>
+                    <div class="stat-label">Fill in Blanks</div>
+                </div>
+            `;
+        }
+        
+        function showError(message) {
+            document.getElementById('loadingMessage').style.display = 'none';
+            document.getElementById('codeInputSection').style.display = 'block';
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.className = 'error';
+            errorDiv.textContent = '❌ ' + message;
+            errorDiv.style.display = 'block';
+        }
+        
+        function viewQuestionBank() {
+            // Save to localStorage and navigate to quiz mode
+            localStorage.setItem('questionBank', JSON.stringify(sharedQuestionBank));
+            window.location.href = 'student-quiz.html';
+        }
+        
+        function saveToMyLibrary() {
+            const library = JSON.parse(localStorage.getItem('questionBankLibrary') || '[]');
+            const shareData = JSON.parse(localStorage.getItem('share_' + new URLSearchParams(window.location.search).get('code')) || '{}');
+            const customName = shareData.customName;
+            
+            const libraryItem = {
+                id: Date.now(),
+                title: customName || (sharedQuestionBank.topic + ' (Shared)'),
+                topic: sharedQuestionBank.topic,
+                tags: ['shared'],
+                description: 'Imported from shared link' + (customName ? ` - ${customName}` : ''),
+                questionBank: sharedQuestionBank,
+                savedDate: new Date().toISOString(),
+                totalQuestions: sharedQuestionBank.multipleChoice.length + 
+                               sharedQuestionBank.trueFalse.length + 
+                               sharedQuestionBank.shortAnswer.length + 
+                               sharedQuestionBank.fillInBlanks.length
+            };
+            
+            library.unshift(libraryItem);
+            localStorage.setItem('questionBankLibrary', JSON.stringify(library));
+            
+            alert('✓ Question bank saved to your library!');
+        }
+    </script>
+</body>
+</html>

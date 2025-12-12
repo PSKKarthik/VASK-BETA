@@ -1,0 +1,1005 @@
+================================================================================
+QUESTION BANK PAGE - COMPLETE FEATURE DOCUMENTATION & IMPLEMENTATION GUIDE
+================================================================================
+Last Updated: December 11, 2025
+File: question-bank.html
+Version: 2.0
+
+================================================================================
+EXECUTIVE SUMMARY - GENERAL FEATURE SET
+================================================================================
+
+The Question Bank Page is a comprehensive educational content management system
+that enables teachers to view, edit, organize, share, and export AI-generated
+questions. It serves as the central hub for all question management activities.
+
+KEY CAPABILITIES:
+✅ View & organize questions across 4 types (MCQ, T/F, Short Answer, Fill-in-Blanks)
+✅ Edit individual questions with modal-based interfaces
+✅ Delete & regenerate questions using AI
+✅ Add custom questions manually
+✅ Save & load question banks from personal library
+✅ Export in 5 formats (Word, JSON, CSV, Answer Key PDF, Questions-Only PDF)
+✅ Share with students via codes, links, or QR codes
+✅ Configure & launch quiz mode with custom settings
+✅ Print-friendly layouts for physical distribution
+✅ Real-time search & filter across saved question banks
+✅ Automatic data persistence with localStorage
+✅ Responsive design for desktop, tablet, and mobile
+
+================================================================================
+GENERAL FEATURE CATEGORIES
+================================================================================
+
+1. VIEWING FEATURES
+   - Multi-tab interface for question types
+   - Statistics dashboard
+   - Answer visibility toggle
+   - Difficulty indicators
+   - Question numbering
+
+2. EDITING FEATURES
+   - Edit mode toggle
+   - Individual question editing
+   - Bulk operations
+   - Question regeneration
+   - Custom question creation
+   - Delete with confirmation
+
+3. ORGANIZATION FEATURES
+   - Personal library system
+   - Save with metadata (title, tags, description)
+   - Search & filter functionality
+   - Load from library
+   - Export library items
+   - Delete from library
+
+4. EXPORT FEATURES
+   - Word document export
+   - JSON data export
+   - CSV spreadsheet export
+   - Answer key PDF generation
+   - Questions-only PDF (for students)
+
+5. SHARING FEATURES
+   - Share code generation (7-day validity)
+   - Shareable links
+   - QR code generation & download
+   - Custom share names
+   - Copy to clipboard functions
+   - Share code regeneration
+
+6. QUIZ FEATURES
+   - Quiz setup modal
+   - Question type selection
+   - Time limit configuration
+   - Instant feedback option
+   - Question shuffle option
+   - Launch to student quiz mode
+
+7. UTILITY FEATURES
+   - Print functionality
+   - Navigation to other pages
+   - Data persistence
+   - Responsive design
+   - Error handling
+   - Notifications
+
+================================================================================
+1. PAGE OVERVIEW
+================================================================================
+
+The Question Bank page is the main hub for viewing, managing, editing, and 
+sharing generated questions. It provides comprehensive tools for teachers to 
+manage their question collections.
+
+URL: question-bank.html
+Access: Loaded after question generation from create.html or from library
+Data Source: localStorage key "questionBank"
+User Role: Primarily teachers/creators (not accessible to students)
+
+================================================================================
+2. VISUAL LAYOUT & DESIGN
+================================================================================
+
+Design System:
+- Apple-inspired minimalist design
+- Black background (#000000)
+- White text with rgba opacity variations
+- Blue accent color (100, 150, 255)
+- Rounded corners (8px-20px border-radius)
+- Glassmorphism effects with backdrop blur
+- Responsive layout (max-width: 1000px)
+
+Header Section:
+- Centered title showing topic name
+- Topic badge with blue background
+- Statistics grid showing counts for each question type:
+  * Multiple Choice count
+  * True/False count
+  * Short Answer count
+  * Fill in Blanks count
+
+Tab Navigation:
+- Multiple Choice tab
+- True/False tab
+- Short Answer tab
+- Fill in Blanks tab
+- All Questions tab
+- Active tab highlighted with blue underline
+- Smooth tab switching transitions
+
+================================================================================
+3. QUESTION DISPLAY FEATURES
+================================================================================
+
+3.1 Multiple Choice Questions Display:
+- Question number and text
+- Four options (A, B, C, D) with letter labels
+- Correct answer highlighted in green
+- Difficulty badge (Easy/Medium/Hard)
+- Edit and delete buttons (in edit mode)
+- Regenerate button (in edit mode)
+
+3.2 True/False Questions Display:
+- Statement text
+- True/False indicator with checkmark/cross
+- Correct answer shown in green
+- Difficulty badge
+- Edit/delete/regenerate controls
+
+3.3 Short Answer Questions Display:
+- Question text
+- Answer displayed in highlighted box
+- Difficulty badge
+- Edit controls available
+
+3.4 Fill in Blanks Questions Display:
+- Sentence with blank represented as ______
+- Correct answer shown below in green
+- Difficulty badge
+- Edit controls available
+
+3.5 Answer Visibility Toggle:
+- Button to show/hide all answers
+- Toggle text changes: "Hide Answers" ↔ "Show Answers"
+- Applies to all question types simultaneously
+- Smooth fade transition
+
+================================================================================
+4. EDITING FEATURES
+================================================================================
+
+4.1 Edit Mode:
+- Toggle button: "Edit Questions" / "Exit Edit Mode"
+- When active:
+  * Shows edit buttons on each question card
+  * Shows delete buttons (red with trash icon)
+  * Shows regenerate buttons for individual questions
+  * Displays save changes bar at bottom
+
+4.2 Edit Individual Questions:
+Modal-based editing for each question type:
+
+Multiple Choice:
+- Edit question text (textarea)
+- Edit all four options (text inputs)
+- Select correct answer (radio buttons)
+- Save/Cancel buttons
+
+True/False:
+- Edit statement text (textarea)
+- Select True or False (radio buttons)
+- Save/Cancel buttons
+
+Short Answer:
+- Edit question text (textarea)
+- Edit answer text (textarea)
+- Save/Cancel buttons
+
+Fill in Blanks:
+- Edit sentence with blank placeholder
+- Edit correct answer
+- Save/Cancel buttons
+
+4.3 Delete Questions:
+- Delete button with confirmation dialog
+- "Are you sure?" prompt before deletion
+- Immediate removal from display and storage
+- Updates question count statistics
+
+4.4 Regenerate Questions:
+- Single question regeneration (AI-powered)
+- Maintains same difficulty level
+- Preserves question type
+- Updates display immediately
+
+4.5 Add Custom Questions:
+- Manual question creation
+- Choose question type from dropdown
+- Fill in required fields
+- Adds to existing question bank
+
+4.6 Save Changes:
+- Sticky save bar appears at bottom when changes made
+- "Save All Changes" button
+- Persists to localStorage
+- Success notification
+
+================================================================================
+5. QUIZ SETUP FEATURE (TEACHER MODE)
+================================================================================
+
+5.1 Quiz Setup Modal:
+Triggered by: "Take Quiz" button
+Modal contents:
+- Question Type Selection:
+  * Checkbox for Multiple Choice
+  * Checkbox for True/False
+  * Both checked by default
+
+- Time Limit Configuration:
+  * Number input (0-180 minutes)
+  * 0 = unlimited time
+  * Default: 0
+
+- Instant Feedback Option:
+  * Checkbox to show correct/incorrect immediately
+  * Default: unchecked
+
+- Shuffle Questions Option:
+  * Checkbox to randomize question order
+  * Default: checked
+
+- Start Quiz button (blue, full width)
+
+5.2 Quiz Launch Process:
+- Saves settings to localStorage key "quizSettings"
+- Redirects to student-quiz.html
+- Auto-starts quiz with configured settings
+- Removes settings from localStorage after use
+
+================================================================================
+6. LIBRARY MANAGEMENT FEATURES
+================================================================================
+
+6.1 Library Modal:
+Access: "📚 Library" button
+Features:
+- Save current question bank
+- Search functionality
+- Display saved question banks
+- Load, export, delete operations
+
+6.2 Save to Library:
+- Opens save dialog
+- Input fields:
+  * Title (required)
+  * Tags (comma-separated, optional)
+  * Description (optional)
+- Metadata automatically stored:
+  * Creation timestamp
+  * Question counts
+  * Topic name
+  * Difficulty level
+
+6.3 Library Display:
+Each library item shows:
+- Title (large, white text)
+- Topic badge
+- Creation date
+- Question statistics
+- Tags (colored badges)
+- Action buttons: Load, Export, Delete
+
+6.4 Search/Filter:
+- Real-time search input
+- Searches across: title, topic, tags
+- Case-insensitive matching
+- Instant filter results
+
+6.5 Load from Library:
+- Replaces current question bank
+- Updates all displays
+- Updates statistics
+- Confirmation if unsaved changes exist
+
+6.6 Export Library Item:
+- Exports as JSON file
+- Downloads with item title as filename
+- Preserves all question data and metadata
+
+6.7 Delete from Library:
+- Confirmation dialog required
+- Permanent deletion
+- Updates library display
+
+================================================================================
+7. EXPORT FEATURES
+================================================================================
+
+7.1 Export Menu:
+Access: "⬇️ Export" button
+Modal with 5 export options:
+
+7.2 Export as Word Document:
+- Generates .doc file
+- Includes:
+  * Topic header
+  * All questions grouped by type
+  * Options for MCQ
+  * Answers highlighted in green
+- Downloads with topic name
+
+7.3 Export as JSON:
+- Complete data export
+- Includes:
+  * All question data
+  * Metadata (topic, difficulty, date)
+  * Question counts
+- Machine-readable format
+- Can be re-imported
+
+7.4 Export as CSV:
+- Spreadsheet-compatible format
+- Columns:
+  * Type
+  * Question/Statement
+  * Options (for MCQ)
+  * Correct Answer
+  * Difficulty
+- Opens in Excel/Google Sheets
+
+7.5 Answer Key (PDF):
+- Print-optimized format
+- Shows:
+  * Questions with numbers
+  * All options visible
+  * Correct answers highlighted in green
+- Hides:
+  * Tabs
+  * Buttons
+  * Edit controls
+- Triggers browser print dialog
+
+7.6 Questions Only (No Answers):
+- Print-optimized format
+- Shows:
+  * Questions with numbers
+  * All options (for MCQ)
+  * Blank spaces for answers
+- Hides:
+  * All answer displays
+  * Tabs and buttons
+- Perfect for student worksheets
+
+================================================================================
+8. SHARING FEATURES
+================================================================================
+
+8.1 Share Modal:
+Access: "🔗 Share" button
+Components:
+- Custom share name input
+- Share code display
+- Share link display
+- QR code canvas
+- Copy buttons
+- Download QR button
+
+8.2 Custom Share Name:
+- Optional text input
+- Pre-filled with question bank topic
+- Used for student identification
+- Stored with share data
+- Displays in shared.html
+
+8.3 Generate Share Code:
+- Unique code format: QB_[timestamp]_[random5chars]
+- Example: QB_ABC123XYZ
+- Stores in localStorage with prefix "share_"
+- 7-day expiry (604800000 milliseconds)
+- Data stored:
+  * Complete question bank
+  * Custom name
+  * Creation timestamp
+  * Expiration timestamp
+
+8.4 Regenerate Share Code:
+- Button to create new code
+- Keeps same custom name
+- Generates new QR code
+- Updates both code and link displays
+- Shows notification
+
+8.5 Share Link:
+- Full URL format: [base_url]/shared.html?code=[share_code]
+- Absolute URL for easy sharing
+- Works from any device
+- Opens directly to shared question bank
+
+8.6 QR Code:
+- Generated using QR Server API
+- 256x256 pixels
+- Encodes share link
+- Drawn on canvas element
+- Can be downloaded as PNG
+- Filename: [topic]_QRCode.png
+
+8.7 Copy Functions:
+- Copy share code to clipboard
+- Copy share link to clipboard
+- Visual notification on copy
+- "✓ Copied!" message appears for 2 seconds
+- Notification auto-dismisses
+
+8.8 Share Data Storage:
+localStorage structure:
+{
+  "questionBank": {...},
+  "customName": "Biology Chapter 5 - Mid-term",
+  "created": 1733875200000,
+  "expires": 1734480000000
+}
+
+================================================================================
+9. BUTTON TOOLBAR
+================================================================================
+
+Primary Actions (Blue buttons):
+1. 🎯 Take Quiz - Opens quiz setup modal
+2. Edit Questions - Toggles edit mode
+3. Hide/Show Answers - Toggle answer visibility
+4. Download as PDF - Standard PDF export
+
+Secondary Actions (White buttons):
+5. Regenerate Selected - Individual question regeneration
+6. Add Custom Question - Manual question addition
+7. 📚 Library - Opens library management
+8. ⬇️ Export - Opens export menu
+9. 🔗 Share - Opens sharing menu
+10. Print - Browser print dialog
+11. Create New - Navigate to create.html
+12. Home - Navigate to index.html
+
+================================================================================
+10. DATA PERSISTENCE
+================================================================================
+
+LocalStorage Keys Used:
+1. "questionBank" - Current active question bank
+2. "questionBankLibrary" - Array of saved question banks
+3. "share_[ID]" - Individual share data with expiry
+4. "quizSettings" - Temporary quiz configuration
+
+Data Structure - questionBank:
+{
+  "topic": "string",
+  "difficulty": "Easy|Medium|Hard",
+  "multipleChoice": [
+    {
+      "question": "string",
+      "options": ["A", "B", "C", "D"],
+      "correctAnswer": "string",
+      "difficulty": "string"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "string",
+      "answer": boolean,
+      "difficulty": "string"
+    }
+  ],
+  "shortAnswer": [
+    {
+      "question": "string",
+      "answer": "string",
+      "difficulty": "string"
+    }
+  ],
+  "fillInBlanks": [
+    {
+      "sentence": "string",
+      "blank": "string",
+      "difficulty": "string"
+    }
+  ]
+}
+
+================================================================================
+11. INTERACTIVE BEHAVIORS
+================================================================================
+
+11.1 Tab Switching:
+- Click tab to switch view
+- Active tab highlighted
+- Previous tab content hidden
+- New tab content fades in
+- URL hash updates
+
+11.2 Modal Interactions:
+- Click outside modal to close
+- ESC key to close (standard browser)
+- X button in top right
+- Smooth fade animations
+- Backdrop blur effect
+
+11.3 Edit Interactions:
+- Click edit icon on question card
+- Modal opens with pre-filled data
+- Real-time input validation
+- Save updates display immediately
+- Cancel discards changes
+
+11.4 Hover Effects:
+- Buttons brighten on hover
+- Question cards lift on hover
+- Options highlight on hover
+- Smooth transitions (0.2s)
+
+11.5 Notifications:
+- Appear in top-right corner
+- Auto-dismiss after 2 seconds
+- Slide-in animation
+- Used for:
+  * Copy confirmations
+  * Save success
+  * Delete confirmations
+  * Share code generation
+
+================================================================================
+12. RESPONSIVE DESIGN
+================================================================================
+
+Desktop (>1000px):
+- Full width layout (max 1000px)
+- Multi-column stats grid
+- All buttons visible in single row
+
+Tablet (768px-1000px):
+- Reduced padding
+- Stats wrap to 2 rows
+- Button toolbar scrolls horizontally
+
+Mobile (<768px):
+- Single column layout
+- Stacked statistics
+- Button toolbar scrolls
+- Larger touch targets
+- Increased padding for readability
+
+================================================================================
+13. ACCESSIBILITY FEATURES
+================================================================================
+
+- Semantic HTML structure
+- Button focus states
+- High contrast text (white on black)
+- Clear visual hierarchy
+- Readable font sizes (14px-42px)
+- Touch-friendly button sizes (min 44px)
+- Keyboard navigation support
+- ARIA labels on interactive elements
+
+================================================================================
+14. PERFORMANCE OPTIMIZATIONS
+================================================================================
+
+- Lazy render tabs (only active tab rendered)
+- Debounced search input
+- Efficient DOM updates
+- LocalStorage caching
+- Optimized image loading (QR codes)
+- CSS transitions instead of JS animations
+- Event delegation for question cards
+
+================================================================================
+15. ERROR HANDLING
+================================================================================
+
+- No question bank: Redirect to create.html with alert
+- Invalid data: Alert and redirect to home
+- Failed export: Console error, user notification
+- Failed copy: Fallback to manual selection
+- Share expiry: Automatic cleanup check
+- Library full: No limit currently, but could be added
+
+================================================================================
+16. PRINT STYLESHEET
+================================================================================
+
+Print-specific CSS rules:
+- Hide buttons and controls
+- Show all questions
+- Remove background colors
+- Optimize for A4 paper
+- Page breaks between sections
+- Black text on white background
+
+================================================================================
+17. INTEGRATION POINTS
+================================================================================
+
+Receives data from:
+- create.html (after question generation)
+- shared.html (via library import)
+- Library (when loading saved banks)
+
+Sends data to:
+- student-quiz.html (quiz settings + question bank)
+- shared.html (via share codes)
+- Export files (Word, JSON, CSV, PDF)
+
+Navigates to:
+- index.html (Home button)
+- create.html (Create New button)
+- student-quiz.html (Take Quiz button)
+
+================================================================================
+18. QUICK FEATURE REFERENCE CHECKLIST
+================================================================================
+
+VIEWING & DISPLAY:
+☑ Tab-based navigation (MCQ, T/F, Short Answer, Fill-in-Blanks, All)
+☑ Question statistics dashboard
+☑ Toggle show/hide answers
+☑ Difficulty badges on questions
+☑ Color-coded correct answers (green)
+☑ Clean, minimal Apple-inspired design
+☑ Responsive layout for all devices
+
+EDITING & MANAGEMENT:
+☑ Edit mode toggle
+☑ Edit individual questions via modals
+☑ Delete questions with confirmation
+☑ Regenerate questions with AI
+☑ Add custom questions manually
+☑ Real-time save with unsaved changes indicator
+
+LIBRARY SYSTEM:
+☑ Save question banks with metadata
+☑ Search & filter saved banks
+☑ Load from library
+☑ Export library items
+☑ Delete from library
+☑ Tags & descriptions
+
+EXPORT OPTIONS:
+☑ Word document (.doc)
+☑ JSON data format
+☑ CSV spreadsheet
+☑ Answer key PDF
+☑ Questions-only PDF
+
+SHARING FEATURES:
+☑ Generate share codes
+☑ Create shareable links
+☑ Generate QR codes
+☑ Download QR codes
+☑ Custom share names
+☑ 7-day expiry system
+☑ Copy to clipboard
+
+QUIZ LAUNCH:
+☑ Configure question types
+☑ Set time limits
+☑ Enable instant feedback
+☑ Shuffle questions option
+☑ Direct launch to student quiz
+
+TECHNICAL:
+☑ localStorage persistence
+☑ Print-friendly layouts
+☑ Error handling
+☑ Notifications
+☑ Keyboard navigation
+☑ Touch-optimized
+
+================================================================================
+19. USE CASE SCENARIOS
+================================================================================
+
+SCENARIO 1: Teacher Creates & Shares Quiz
+1. Generate questions in create.html
+2. Review questions in question-bank.html
+3. Edit any incorrect questions
+4. Click "Share" button
+5. Enter custom name "Biology Final Exam 2025"
+6. Copy share code or download QR code
+7. Share with students via email/classroom
+8. Students enter code and take quiz
+
+SCENARIO 2: Teacher Builds Question Library
+1. Create multiple question banks on different topics
+2. Save each to library with tags
+3. Search library for specific topic
+4. Load relevant question bank
+5. Export as Word document for review
+6. Make edits as needed
+7. Save updated version to library
+
+SCENARIO 3: Teacher Prepares Printed Test
+1. Open saved question bank
+2. Edit questions as needed
+3. Click "Export" → "Questions Only"
+4. Print PDF without answers
+5. Distribute to students
+6. Use "Answer Key" export for grading
+
+SCENARIO 4: Teacher Tests Own Quiz
+1. Open question bank
+2. Click "Take Quiz"
+3. Configure settings (time limit, feedback)
+4. Start quiz
+5. Experience student view
+6. Review results
+7. Make adjustments to questions
+
+SCENARIO 5: Collaborative Teaching
+1. Teacher A creates question bank
+2. Exports as JSON
+3. Shares file with Teacher B
+4. Teacher B imports to library
+5. Both can edit and share
+6. Maintain consistent testing materials
+
+================================================================================
+20. INTEGRATION WORKFLOW
+================================================================================
+
+DATA FLOW DIAGRAM:
+
+create.html
+    ↓ (generates questions)
+    ↓ (saves to localStorage)
+question-bank.html ← → Library (localStorage)
+    ↓ (configure & launch)        ↓ (export)
+    ↓                              ↓
+student-quiz.html              Files (Word, JSON, CSV, PDF)
+    ↑
+    ↑ (share code)
+shared.html
+
+NAVIGATION PATHS:
+
+index.html
+    ↓ (Create button)
+create.html
+    ↓ (Generate & View)
+question-bank.html
+    ├→ student-quiz.html (Take Quiz)
+    ├→ create.html (Create New)
+    └→ index.html (Home)
+
+STUDENT PATH:
+
+index.html
+    ↓ (Enter Code button)
+shared.html
+    ↓ (Enter share code)
+    ↓ (Take Quiz button)
+student-quiz.html
+    ↓ (Complete quiz)
+Results Screen
+    └→ Retake or Exit
+
+================================================================================
+21. AI PROMPT FOR REBUILDING THIS PAGE
+================================================================================
+
+Use this prompt with any AI tool to recreate the question bank page:
+
+---PROMPT START---
+
+Create a question bank management page (question-bank.html) for an educational 
+web application with the following specifications:
+
+DESIGN:
+- Apple-inspired minimalist design with black background, white text
+- Glassmorphism effects with backdrop blur
+- Blue accent color (rgba 100, 150, 255)
+- Responsive layout, max-width 1000px
+- Clean typography using system fonts
+
+LAYOUT:
+- Header with topic name and statistics (MCQ, T/F, SA, FIB counts)
+- Tab navigation for question types
+- Question cards with options, answers, difficulty badges
+- Sticky button toolbar at bottom
+- Modal overlays for editing and sharing
+
+CORE FEATURES:
+1. Display questions in tabs (MCQ, True/False, Short Answer, Fill-in-Blanks)
+2. Toggle show/hide answers
+3. Edit mode with individual question editing via modals
+4. Delete questions with confirmation
+5. Regenerate individual questions
+6. Add custom questions manually
+7. Save to personal library with title, tags, description
+8. Search and filter library
+9. Export as Word, JSON, CSV, Answer Key PDF, Questions-Only PDF
+10. Share via codes (7-day expiry), links, QR codes
+11. Copy to clipboard functions
+12. Quiz setup modal with options (question types, time, feedback, shuffle)
+13. Launch to student quiz mode with settings
+
+DATA STRUCTURE:
+localStorage key "questionBank" with:
+- topic, difficulty
+- arrays: multipleChoice, trueFalse, shortAnswer, fillInBlanks
+- each question has: question/statement, options, answer, difficulty
+
+FUNCTIONS NEEDED:
+- renderAllQuestions(), switchTab(), toggleAnswers()
+- toggleEditMode(), edit[Type](), save[Type]Edit(), deleteQuestion()
+- regenerateSingleQuestion(), addCustomQuestion()
+- openLibrary(), saveToLibrary(), loadFromLibrary(), filterLibrary()
+- exportAsWord(), exportAsJSON(), exportAsCSV()
+- exportAnswerKey(), exportQuestionsOnly()
+- openShareMenu(), generateShareCode(), copyShareCode()
+- generateQRCode(), downloadQRCode()
+- openQuizSetup(), startQuizFromBank()
+
+TECHNICAL REQUIREMENTS:
+- Pure HTML, CSS, JavaScript (no frameworks)
+- localStorage for data persistence
+- Print-friendly CSS for PDF generation
+- QR code generation via API (api.qrserver.com)
+- Base64 encoding for data compression
+- Event delegation for performance
+- Responsive breakpoints: 768px, 1000px
+
+INTERACTIONS:
+- Smooth modal animations
+- Hover effects on buttons
+- Copy notifications (2-second auto-dismiss)
+- Tab switching with URL hash updates
+- Keyboard navigation support
+- Touch-friendly mobile interface
+
+---PROMPT END---
+
+================================================================================
+22. DEVELOPER NOTES & BEST PRACTICES
+================================================================================
+
+CODE ORGANIZATION:
+- Keep functions modular (single responsibility)
+- Use consistent naming conventions (camelCase)
+- Comment complex logic blocks
+- Group related functions together
+- Separate styling from logic
+
+PERFORMANCE:
+- Use event delegation for dynamic elements
+- Debounce search input (300ms)
+- Lazy load tab content
+- Optimize localStorage reads/writes
+- Cache DOM queries in variables
+
+SECURITY:
+- Sanitize user inputs before display
+- Validate data structure before saving
+- Check localStorage availability
+- Handle quota exceeded errors
+- Escape HTML in user content
+
+ACCESSIBILITY:
+- Use semantic HTML elements
+- Add ARIA labels where needed
+- Ensure keyboard navigation works
+- Maintain sufficient color contrast
+- Provide focus indicators
+
+USER EXPERIENCE:
+- Show loading states for async operations
+- Provide immediate feedback for actions
+- Use optimistic UI updates
+- Clear error messages
+- Confirmation for destructive actions
+
+TESTING CHECKLIST:
+□ Generate questions and verify display
+□ Edit each question type
+□ Delete and confirm removal
+□ Save to library and reload
+□ Search library
+□ Export all formats
+□ Generate and copy share code
+□ Launch quiz with settings
+□ Test on mobile device
+□ Test in different browsers
+□ Test with large question sets
+□ Test localStorage limits
+
+================================================================================
+23. MAINTENANCE & UPDATES
+================================================================================
+
+REGULAR UPDATES NEEDED:
+- Review and clean expired share codes (monthly)
+- Update QR code API if service changes
+- Optimize localStorage usage for large libraries
+- Add new export formats as needed
+- Update print stylesheets for new question types
+
+VERSION HISTORY:
+v2.0 - December 11, 2025
+  - Added quiz setup modal
+  - Improved share functionality with custom names
+  - Enhanced export options with separate PDFs
+  - Added comprehensive documentation
+
+v1.5 - November 26, 2025
+  - Added library management system
+  - Implemented export functionality
+  - Created sharing system with QR codes
+
+v1.0 - Initial Release
+  - Basic question viewing
+  - Simple edit functionality
+  - Answer toggle
+
+FUTURE ROADMAP:
+- Drag & drop question reordering
+- Bulk operations (multi-select)
+- Question templates library
+- Import from external files
+- Collaborative editing features
+- Question analytics dashboard
+- Difficulty auto-detection
+- Duplicate question detection
+- LaTeX math support
+- Image-based questions
+
+================================================================================
+24. TROUBLESHOOTING GUIDE
+================================================================================
+
+COMMON ISSUES & SOLUTIONS:
+
+Issue: Questions not displaying
+Solution: Check localStorage for "questionBank" key, verify JSON structure
+
+Issue: Edit modal not opening
+Solution: Check console for errors, verify edit functions are defined
+
+Issue: Export not working
+Solution: Check browser permissions for downloads, test with small dataset
+
+Issue: Share code expired
+Solution: Generate new code, clean old codes from localStorage
+
+Issue: Print formatting broken
+Solution: Review @media print CSS, test in different browsers
+
+Issue: Library search not working
+Solution: Verify filterLibrary() function, check search input binding
+
+Issue: Quiz settings not saving
+Solution: Check localStorage quota, verify quizSettings key exists
+
+Issue: Mobile layout broken
+Solution: Test responsive breakpoints, adjust CSS media queries
+
+Issue: Copy to clipboard failing
+Solution: Check browser permissions, use fallback selection method
+
+Issue: QR code not generating
+Solution: Verify API availability, check network connection, use fallback
+
+================================================================================
+END OF COMPREHENSIVE DOCUMENTATION
+================================================================================
+
+This document serves as:
+✓ Complete feature reference
+✓ Implementation guide
+✓ AI prompt for rebuilding
+✓ Maintenance manual
+✓ Troubleshooting resource
+✓ Training material for new developers
+
+For questions or updates, modify this file and update the version date.
+
